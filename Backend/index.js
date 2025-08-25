@@ -47,21 +47,16 @@ io.on("connection", (socket) => {
   sockets.add(socket.id);
   onlineUsers.set(userId, sockets);
 
-  // broadcast online status to others
+
   io.emit("user:online", { userId });
 
-  // join rooms for conversations the user is part of (optional optimization)
-  // (You could join conversation rooms here if you want)
   console.log(`User ${userId} connected with socket ${socket.id}`);
 
-  // handle send message
-  // payload: { conversation_id, to_id, content }
   socket.on("message:send", async (payload) => {
     try {
       const { conversation_id, to_id, content } = payload;
       if (!content || (!conversation_id && !to_id)) return;
 
-      // If conversation_id missing, create/find it (simple approach)
       let convId = conversation_id;
       if (!convId) {
         const q = `

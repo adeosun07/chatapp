@@ -81,17 +81,12 @@ export default function ChatScreen({ route, navigation }) {
           )
         );
       });
-
-      // decode token for my id
       meRef.current = parseInt(userId, 10);
-
       return () => {
         socket.disconnect();
       };
     })();
   }, []);
-
-  // send message
   const sendMessage = () => {
     if (!text.trim()) return;
     const payload = {
@@ -107,7 +102,6 @@ export default function ChatScreen({ route, navigation }) {
     });
   };
 
-  // typing handlers
   let typingTimeout = useRef(null);
   const onChangeText = (val) => {
     setText(val);
@@ -125,7 +119,6 @@ export default function ChatScreen({ route, navigation }) {
     }, 1000);
   };
 
-  // mark messages as read
   useEffect(() => {
     (async () => {
       const token = await AsyncStorage.getItem("token");

@@ -1,4 +1,3 @@
-// screens/UsersScreen.js
 import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, TouchableOpacity, Button } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -27,7 +26,6 @@ export default function UsersScreen({ navigation }) {
 
   const startChat = async (otherUser) => {
     const token = await AsyncStorage.getItem("token");
-    // create/get conversation
     const res = await fetch(`${API}/conversations`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
